@@ -1,8 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import { program } from '../data/courses';
-import data from '../data/notices.json';
-const list = data.notices as { title: string; date: string; url: string; type?: string }[];
+import rawNotices from '../data/notices.json';
+
+type NoticeItem = { title: string; date: string; url: string; type?: string };
+
+const list: NoticeItem[] = Array.isArray(rawNotices)
+  ? (rawNotices as NoticeItem[])
+  : Array.isArray((rawNotices as { notices?: NoticeItem[] })?.notices)
+    ? ((rawNotices as { notices: NoticeItem[] }).notices)
+    : [];
 ---
 <Base title="Notices">
   <p class="crumb"><a href="/">Home</a> / Notices</p>
