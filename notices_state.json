@@ -1,5 +1,93 @@
 {
-  "updated_at": "2026-12-05T07:29:40.206989+00:00",
-  "count": 0,
-  "notices": []
+  "updated_at": "2026-12-05T07:34:50.276811+00:00",
+  "count": 10,
+  "notices": [
+    {
+      "title": "PMIT Makeup Exam Notice Summer 2026",
+      "url": "https://pmit.iitju.edu.bd/0FHCocrYq8HUl0aWNwlDT6bCyxjF7eraudJfb5Dr.pdf",
+      "is_pdf": true,
+      "categories": [
+        "exam"
+      ],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "Weekend Program Student Hall Fee Notice",
+      "url": "https://pmit.iitju.edu.bd/BEeGd96OArZlxXfO0jkJNNQBhzkMx6cKR4FDTmQ0.pdf",
+      "is_pdf": true,
+      "categories": [],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT Class Notice for 2nd Semester (Friday Batch)",
+      "url": "https://pmit.iitju.edu.bd/DXqAYYwL7Fr6nxoMnqjVU4zGwsdI0FBJtf5xkCfR.pdf",
+      "is_pdf": true,
+      "categories": [
+        "class"
+      ],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT Class Notice Fall 2026 (Friday and Saturday Batch) 04-05 December 2026",
+      "url": "https://pmit.iitju.edu.bd/DkkZzJuZoZSt2zwATASdSjKH1orSL9tdoB9zOsjh.pdf",
+      "is_pdf": true,
+      "categories": [
+        "class"
+      ],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT Class Notice 20 Nov 2026",
+      "url": "https://pmit.iitju.edu.bd/LGNfPdUiCSOZbj2JSK1IYZLslXaGrIi6YQriHiwu.pdf",
+      "is_pdf": true,
+      "categories": [
+        "class"
+      ],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT Coordination Committee",
+      "url": "https://pmit.iitju.edu.bd/QNXgbPiZxENzPRM0uc0Xt6b28YWEPoCr2sqMB9X7.pdf",
+      "is_pdf": true,
+      "categories": [],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT Special Examination Routine Summer 2026",
+      "url": "https://pmit.iitju.edu.bd/WDxpu9FjFCYsAv9a07GFuJ9bYPuDZ8p0byKIZwyE.pdf",
+      "is_pdf": true,
+      "categories": [
+        "exam"
+      ],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT Special Examination Routine Summer 2026",
+      "url": "https://pmit.iitju.edu.bd/fq1ZccCX1hJ5xR27z8LQqadA3ozNcOjMmBWck14l.pdf",
+      "is_pdf": true,
+      "categories": [
+        "exam"
+      ],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT Class Routine Fall 2026 (Friday Batch)",
+      "url": "https://pmit.iitju.edu.bd/gx8tqy1lJVhVNuywSqVkyZeZByfgXNo1OK72nzau.pdf",
+      "is_pdf": true,
+      "categories": [
+        "exam",
+        "class"
+      ],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT Special Examination Routine Summer 2026",
+      "url": "https://pmit.iitju.edu.bd/tKvHgnT62Wdw0G60WTubs6mh2ogVleKnao4z8zJe.pdf",
+      "is_pdf": true,
+      "categories": [
+        "exam"
+      ],
+      "pdf_text_preview": ""
+    }
+  ]
 }
