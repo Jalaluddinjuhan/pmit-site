@@ -16,6 +16,7 @@ except ImportError:
 URL = "https://pmit.iitju.edu.bd/all-notices"
 BASE_DIR = Path(__file__).resolve().parent
 STATE_FILE = BASE_DIR / "notices_state.json"
+SITE_DATA_FILE = BASE_DIR / "src" / "data" / "notices.json"
 PDF_CACHE_DIR = BASE_DIR / "downloaded_notices"
 
 CATEGORY_KEYWORDS = {
@@ -44,8 +45,11 @@ def fetch_html(url: str) -> tuple[str, int]:
 
 def clean_pdf_url(raw_url: str, base_url: str) -> str:
     decoded = html_lib.unescape(raw_url).replace("\\/", "/").strip()
-    # Trim accidental JSON/HTML/quote artifacts around or after .pdf
-    m = re.search(r"https?://[^\s\"'<>]+?\.pdf(?:\?[^\s\"'<>]*)?|/[^\s\"'<>]+?\.pdf(?:\?[^\s\"'<>]*)?", decoded, flags=re.IGNORECASE)
+    m = re.search(
+        r"https?://[^\s\"'<>]+?\.pdf(?:\?[^\s\"'<>]*)?|/[^\s\"'<>]+?\.pdf(?:\?[^\s\"'<>]*)?",
+        decoded,
+        flags=re.IGNORECASE,
+    )
     candidate = m.group(0) if m else decoded
     candidate = candidate.lstrip(">\"'`,;(").rstrip("\"'`,;)>}")
     return urljoin(base_url, candidate)
@@ -90,7 +94,6 @@ def classify_notice(title: str, url: str, pdf_text: str = "") -> list[str]:
 
 
 def find_context_title(html: str, soup: BeautifulSoup, pdf_url: str) -> str:
-    # 1. Check matching <a> tag text first
     for a in soup.find_all("a", href=True):
         if clean_pdf_url(a["href"], URL) == pdf_url:
             txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
@@ -102,14 +105,16 @@ def find_context_title(html: str, soup: BeautifulSoup, pdf_url: str) -> str:
                 if 4 <= len(ptxt) <= 220:
                     return ptxt[:180]
 
-    # 2. Search surrounding text near the PDF token/hash in unescaped HTML
     unescaped = html_lib.unescape(html).replace("\\/", "/")
     token = pdf_url.rstrip("/").split("/")[-1].split("?")[0]
     pos = unescaped.find(token)
     if pos != -1:
         snippet = unescaped[max(0, pos - 900) : min(len(unescaped), pos + 400)]
-        # Look for title-like fields in JSON or text nodes
-        m_title = re.search(r'"(?:title|name|subject|notice_title|heading)"\s*:\s*"([^"]{3,180})"', snippet, flags=re.IGNORECASE)
+        m_title = re.search(
+            r'"(?:title|name|subject|notice_title|heading)"\s*:\s*"([^"]{3,180})"',
+            snippet,
+            flags=re.IGNORECASE,
+        )
         if m_title:
             return re.sub(r"\s+", " ", m_title.group(1)).strip()
         text_only = re.sub(r"<[^>]+>", " ", snippet)
@@ -154,7 +159,6 @@ def parse_notices(html: str, base_url: str, inspect_pdfs: bool = True) -> list[d
         title = find_context_title(html, soup, pdf_url)
         raw_items.append({"title": title, "url": pdf_url, "is_pdf": True})
 
-    # Also include non-PDF notice/circular/class/exam/bus links if present
     for a in soup.find_all("a", href=True):
         href = clean_pdf_url(a["href"], base_url)
         if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
@@ -192,6 +196,20 @@ def parse_notices(html: str, base_url: str, inspect_pdfs: bool = True) -> list[d
     return enriched
 
 
+def extract_notice_date(notice: dict, fallback_date: str) -> str:
+    combined = f"{notice.get('title', '')} {notice.get('pdf_text_preview', '')}"
+    m = re.search(r"(\d{1,2}\s+[A-Za-z]+\s+\d{4}|\d{4}-\d{2}-\d{2})", combined)
+    if m:
+        raw_date = m.group(1)
+        for fmt in ("%d %B %Y", "%d %b %Y", "%Y-%m-%d"):
+            try:
+                return datetime.strptime(raw_date, fmt).strftime("%Y-%m-%d")
+            except ValueError:
+                continue
+        return raw_date
+    return fallback_date
+
+
 def load_previous_urls(state_path: Path) -> set[str]:
     if not state_path.exists():
         return set()
@@ -202,13 +220,30 @@ def load_previous_urls(state_path: Path) -> set[str]:
         return set()
 
 
-def save_state(state_path: Path, notices: list[dict]) -> None:
+def save_state(state_path: Path, site_data_path: Path, notices: list[dict]) -> None:
+    now_iso = datetime.now(timezone.utc).isoformat()
+    fallback_date = now_iso[:10]
+
     payload = {
-        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "updated_at": now_iso,
         "count": len(notices),
         "notices": notices,
     }
     state_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    site_entries = [
+        {
+            "title": n.get("title", ""),
+            "date": extract_notice_date(n, fallback_date),
+            "url": n.get("url", ""),
+            "type": (n.get("categories") or ["notice"])[0],
+        }
+        for n in notices
+    ]
+    site_entries.sort(key=lambda x: x["date"], reverse=True)
+
+    site_data_path.parent.mkdir(parents=True, exist_ok=True)
+    site_data_path.write_text(json.dumps(site_entries, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def main() -> None:
@@ -221,7 +256,7 @@ def main() -> None:
 
     notices = parse_notices(html, URL, inspect_pdfs=inspect_pdfs)
     new_notices = [n for n in notices if n["url"] not in prev_urls]
-    save_state(STATE_FILE, notices)
+    save_state(STATE_FILE, SITE_DATA_FILE, notices)
 
     print(f"\nTotal notices found: {len(notices)}")
     print(f"New notices since last run: {len(new_notices)}\n")
