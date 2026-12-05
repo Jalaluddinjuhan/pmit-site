@@ -31,13 +31,14 @@ ALL_KEYWORDS = [kw for words in CATEGORY_KEYWORDS.values() for kw in words] + [
 ]
 
 
-def fetch_html(url: str) -> str:
+def fetch_html(url: str) -> tuple[str, int]:
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     }
-    resp = requests.get(url, headers=headers, timeout=20)
+    resp = requests.get(url, headers=headers, timeout=25)
     resp.raise_for_status()
-    return resp.text
+    return resp.text, resp.status_code
 
 
 def extract_pdf_text(pdf_url: str, max_pages: int = 5) -> str:
@@ -78,18 +79,52 @@ def classify_notice(title: str, url: str, pdf_text: str = "") -> list[str]:
     return matched
 
 
+def collect_all_links_and_pdfs(html: str, base_url: str) -> tuple[list[dict], list[str]]:
+    soup = BeautifulSoup(html, "html.parser")
+    links = []
+    pdfs = set()
+
+    for a in soup.find_all("a", href=True):
+        href_raw = a["href"].strip()
+        if not href_raw or href_raw.startswith(("#", "javascript:", "mailto:", "tel:")):
+            continue
+        full_url = urljoin(base_url, href_raw)
+        text = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        links.append({"title": text, "url": full_url})
+        if ".pdf" in full_url.lower():
+            pdfs.add(full_url)
+
+    for tag in soup.find_all(["iframe", "embed", "object", "source", "link"]):
+        src = tag.get("src") or tag.get("href")
+        if src and ".pdf" in str(src).lower():
+            pdfs.add(urljoin(base_url, str(src).strip()))
+
+    for m in re.findall(r"""https?://[^"'\s<>]+\.pdf(?:\?[^"'\s<>]*)?|/[^"'\s<>]+\.pdf(?:\?[^"'\s<>]*)?""", html, flags=re.IGNORECASE):
+        pdfs.add(urljoin(base_url, m.strip()))
+
+    return links, sorted(pdfs)
+
+
 def parse_notices(html: str, base_url: str, inspect_pdfs: bool = True) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     raw_items = []
 
     for a in soup.find_all("a", href=True):
+        href_raw = a["href"].strip()
+        if not href_raw or href_raw.startswith(("#", "javascript:", "mailto:", "tel:")):
+            continue
+        href = urljoin(base_url, href_raw)
         title = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-        href = urljoin(base_url, a["href"].strip())
-        is_pdf = href.lower().split("?")[0].endswith(".pdf")
-        if len(title) >= 3 and (
+        if not title:
+            parent = a.find_parent(["tr", "li", "article", "div", "card"])
+            if parent:
+                title = re.sub(r"\s+", " ", parent.get_text(" ", strip=True))[:140]
+        is_pdf = ".pdf" in href.lower().split("?")[0]
+        if len(title) >= 2 and (
             is_pdf
             or "notice" in href.lower()
             or "storage" in href.lower()
+            or "download" in href.lower()
             or any(k.lower() in title.lower() for k in ALL_KEYWORDS)
         ):
             raw_items.append({"title": title, "url": href, "is_pdf": is_pdf})
@@ -143,13 +178,21 @@ def main() -> None:
     inspect_pdfs = os.environ.get("INSPECT_PDFS", "1").strip() not in ("0", "false", "no")
     prev_urls = load_previous_urls(STATE_FILE)
 
-    html = fetch_html(URL)
-    notices = parse_notices(html, URL, inspect_pdfs=inspect_pdfs)
+    html, status = fetch_html(URL)
+    all_links, pdf_links = collect_all_links_and_pdfs(html, URL)
 
+    print(f"HTTP Status: {status} | HTML length: {len(html)}")
+    print(f"Total valid links found: {len(all_links)} | Direct/embedded PDF URLs: {len(pdf_links)}")
+    for idx, l in enumerate(all_links[:20], 1):
+        print(f"  [LINK {idx}] text={l['title']!r} -> {l['url']}")
+    for idx, p in enumerate(pdf_links[:20], 1):
+        print(f"  [PDF  {idx}] {p}")
+
+    notices = parse_notices(html, URL, inspect_pdfs=inspect_pdfs)
     new_notices = [n for n in notices if n["url"] not in prev_urls]
     save_state(STATE_FILE, notices)
 
-    print(f"Total notices found: {len(notices)}")
+    print(f"\nTotal notices found: {len(notices)}")
     print(f"New notices since last run: {len(new_notices)}\n")
 
     for idx, n in enumerate(notices, 1):
