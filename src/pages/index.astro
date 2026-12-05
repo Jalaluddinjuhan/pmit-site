@@ -1,8 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import { program, trimesters, subjects, routine, teachers, subjectByCode } from '../data/courses';
-import notices from '../data/notices.json';
-const latest = (notices.notices as any[]).slice(0, 3);
+import rawNotices from '../data/notices.json';
+
+type NoticeItem = { title: string; date: string; url: string; type?: string };
+
+const allNotices: NoticeItem[] = Array.isArray(rawNotices)
+  ? (rawNotices as NoticeItem[])
+  : Array.isArray((rawNotices as { notices?: NoticeItem[] })?.notices)
+    ? ((rawNotices as { notices: NoticeItem[] }).notices)
+    : [];
+
+const latest = allNotices.slice(0, 3);
 ---
 <Base>
   <p class="crumb">{program.institute}</p>
