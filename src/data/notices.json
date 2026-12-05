@@ -19,14 +19,8 @@
   },
   {
     "title": "PMIT Class Notice Fall 2026 (Friday and Saturday Batch) 04-05 December 2026",
-    "date": "05 December 2026",
+    "date": "2026-12-05",
     "url": "https://pmit.iitju.edu.bd/DkkZzJuZoZSt2zwATASdSjKH1orSL9tdoB9zOsjh.pdf",
-    "type": "class"
-  },
-  {
-    "title": "PMIT Class Notice 20 Nov 2026",
-    "date": "20 Nov 2026",
-    "url": "https://pmit.iitju.edu.bd/LGNfPdUiCSOZbj2JSK1IYZLslXaGrIi6YQriHiwu.pdf",
     "type": "class"
   },
   {
@@ -58,5 +52,11 @@
     "date": "2026-12-05",
     "url": "https://pmit.iitju.edu.bd/tKvHgnT62Wdw0G60WTubs6mh2ogVleKnao4z8zJe.pdf",
     "type": "exam"
+  },
+  {
+    "title": "PMIT Class Notice 20 Nov 2026",
+    "date": "2026-11-20",
+    "url": "https://pmit.iitju.edu.bd/LGNfPdUiCSOZbj2JSK1IYZLslXaGrIi6YQriHiwu.pdf",
+    "type": "class"
   }
 ]
