@@ -1,3 +1,4 @@
+import html as html_lib
 import json
 import os
 import re
@@ -41,6 +42,15 @@ def fetch_html(url: str) -> tuple[str, int]:
     return resp.text, resp.status_code
 
 
+def clean_pdf_url(raw_url: str, base_url: str) -> str:
+    decoded = html_lib.unescape(raw_url).replace("\\/", "/").strip()
+    # Trim accidental JSON/HTML/quote artifacts around or after .pdf
+    m = re.search(r"https?://[^\s\"'<>]+?\.pdf(?:\?[^\s\"'<>]*)?|/[^\s\"'<>]+?\.pdf(?:\?[^\s\"'<>]*)?", decoded, flags=re.IGNORECASE)
+    candidate = m.group(0) if m else decoded
+    candidate = candidate.lstrip(">\"'`,;(").rstrip("\"'`,;)>}")
+    return urljoin(base_url, candidate)
+
+
 def extract_pdf_text(pdf_url: str, max_pages: int = 5) -> str:
     if PdfReader is None:
         return ""
@@ -79,62 +89,89 @@ def classify_notice(title: str, url: str, pdf_text: str = "") -> list[str]:
     return matched
 
 
-def collect_all_links_and_pdfs(html: str, base_url: str) -> tuple[list[dict], list[str]]:
+def find_context_title(html: str, soup: BeautifulSoup, pdf_url: str) -> str:
+    # 1. Check matching <a> tag text first
+    for a in soup.find_all("a", href=True):
+        if clean_pdf_url(a["href"], URL) == pdf_url:
+            txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+            if len(txt) >= 4:
+                return txt[:180]
+            parent = a.find_parent(["tr", "li", "article", "div"])
+            if parent:
+                ptxt = re.sub(r"\s+", " ", parent.get_text(" ", strip=True))
+                if 4 <= len(ptxt) <= 220:
+                    return ptxt[:180]
+
+    # 2. Search surrounding text near the PDF token/hash in unescaped HTML
+    unescaped = html_lib.unescape(html).replace("\\/", "/")
+    token = pdf_url.rstrip("/").split("/")[-1].split("?")[0]
+    pos = unescaped.find(token)
+    if pos != -1:
+        snippet = unescaped[max(0, pos - 900) : min(len(unescaped), pos + 400)]
+        # Look for title-like fields in JSON or text nodes
+        m_title = re.search(r'"(?:title|name|subject|notice_title|heading)"\s*:\s*"([^"]{3,180})"', snippet, flags=re.IGNORECASE)
+        if m_title:
+            return re.sub(r"\s+", " ", m_title.group(1)).strip()
+        text_only = re.sub(r"<[^>]+>", " ", snippet)
+        text_only = re.sub(r"\s+", " ", text_only).strip()
+        if text_only:
+            return text_only[-140:].strip()
+
+    return token or "PMIT Notice PDF"
+
+
+def collect_pdf_urls(html: str, base_url: str) -> list[str]:
     soup = BeautifulSoup(html, "html.parser")
-    links = []
+    unescaped = html_lib.unescape(html).replace("\\/", "/")
     pdfs = set()
 
     for a in soup.find_all("a", href=True):
-        href_raw = a["href"].strip()
-        if not href_raw or href_raw.startswith(("#", "javascript:", "mailto:", "tel:")):
-            continue
-        full_url = urljoin(base_url, href_raw)
-        text = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-        links.append({"title": text, "url": full_url})
-        if ".pdf" in full_url.lower():
-            pdfs.add(full_url)
+        u = clean_pdf_url(a["href"], base_url)
+        if ".pdf" in u.lower():
+            pdfs.add(u)
 
     for tag in soup.find_all(["iframe", "embed", "object", "source", "link"]):
         src = tag.get("src") or tag.get("href")
         if src and ".pdf" in str(src).lower():
-            pdfs.add(urljoin(base_url, str(src).strip()))
+            pdfs.add(clean_pdf_url(str(src), base_url))
 
-    for m in re.findall(r"""https?://[^"'\s<>]+\.pdf(?:\?[^"'\s<>]*)?|/[^"'\s<>]+\.pdf(?:\?[^"'\s<>]*)?""", html, flags=re.IGNORECASE):
-        pdfs.add(urljoin(base_url, m.strip()))
+    for m in re.findall(
+        r"""https?://[^\s"'<>]+?\.pdf(?:\?[^\s"'<>]*)?|/[^\s"'<>]+?\.pdf(?:\?[^\s"'<>]*)?""",
+        unescaped,
+        flags=re.IGNORECASE,
+    ):
+        pdfs.add(clean_pdf_url(m, base_url))
 
-    return links, sorted(pdfs)
+    return sorted(pdfs)
 
 
 def parse_notices(html: str, base_url: str, inspect_pdfs: bool = True) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
+    pdf_urls = collect_pdf_urls(html, base_url)
     raw_items = []
 
+    for pdf_url in pdf_urls:
+        title = find_context_title(html, soup, pdf_url)
+        raw_items.append({"title": title, "url": pdf_url, "is_pdf": True})
+
+    # Also include non-PDF notice/circular/class/exam/bus links if present
     for a in soup.find_all("a", href=True):
-        href_raw = a["href"].strip()
-        if not href_raw or href_raw.startswith(("#", "javascript:", "mailto:", "tel:")):
+        href = clean_pdf_url(a["href"], base_url)
+        if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
             continue
-        href = urljoin(base_url, href_raw)
         title = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-        if not title:
-            parent = a.find_parent(["tr", "li", "article", "div", "card"])
-            if parent:
-                title = re.sub(r"\s+", " ", parent.get_text(" ", strip=True))[:140]
         is_pdf = ".pdf" in href.lower().split("?")[0]
-        if len(title) >= 2 and (
-            is_pdf
-            or "notice" in href.lower()
-            or "storage" in href.lower()
-            or "download" in href.lower()
+        if not is_pdf and len(title) >= 3 and (
+            "notice" in href.lower()
             or any(k.lower() in title.lower() for k in ALL_KEYWORDS)
         ):
-            raw_items.append({"title": title, "url": href, "is_pdf": is_pdf})
+            raw_items.append({"title": title, "url": href, "is_pdf": False})
 
-    seen = set()
+    seen_urls = set()
     unique = []
     for item in raw_items:
-        key = (item["title"], item["url"])
-        if key not in seen:
-            seen.add(key)
+        if item["url"] not in seen_urls:
+            seen_urls.add(item["url"])
             unique.append(item)
 
     enriched = []
@@ -179,14 +216,8 @@ def main() -> None:
     prev_urls = load_previous_urls(STATE_FILE)
 
     html, status = fetch_html(URL)
-    all_links, pdf_links = collect_all_links_and_pdfs(html, URL)
-
-    print(f"HTTP Status: {status} | HTML length: {len(html)}")
-    print(f"Total valid links found: {len(all_links)} | Direct/embedded PDF URLs: {len(pdf_links)}")
-    for idx, l in enumerate(all_links[:20], 1):
-        print(f"  [LINK {idx}] text={l['title']!r} -> {l['url']}")
-    for idx, p in enumerate(pdf_links[:20], 1):
-        print(f"  [PDF  {idx}] {p}")
+    pdf_urls = collect_pdf_urls(html, URL)
+    print(f"HTTP Status: {status} | HTML length: {len(html)} | PDF URLs found: {len(pdf_urls)}")
 
     notices = parse_notices(html, URL, inspect_pdfs=inspect_pdfs)
     new_notices = [n for n in notices if n["url"] not in prev_urls]
