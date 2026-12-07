@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T05:19:37.831224+00:00",
+  "updated_at": "2026-12-07T17:55:56.001041+00:00",
   "count": 10,
   "notices": [
     {
@@ -9,6 +9,13 @@
       "categories": [
         "exam"
       ],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT Coordination Committee",
+      "url": "https://pmit.iitju.edu.bd/9LfluF9PIz6CkNGM4nNeVVDFD1yjw4ahGyiDSA4M.pdf",
+      "is_pdf": true,
+      "categories": [],
       "pdf_text_preview": ""
     },
     {
@@ -37,16 +44,7 @@
       "pdf_text_preview": ""
     },
     {
-      "title": "PMIT Class Notice 20 Nov 2026",
-      "url": "https://pmit.iitju.edu.bd/LGNfPdUiCSOZbj2JSK1IYZLslXaGrIi6YQriHiwu.pdf",
-      "is_pdf": true,
-      "categories": [
-        "class"
-      ],
-      "pdf_text_preview": ""
-    },
-    {
-      "title": "PMIT Coordination Committee",
+      "title": "PMIT Project Presentation Notice Fall 2026",
       "url": "https://pmit.iitju.edu.bd/QNXgbPiZxENzPRM0uc0Xt6b28YWEPoCr2sqMB9X7.pdf",
       "is_pdf": true,
       "categories": [],
@@ -62,12 +60,10 @@
       "pdf_text_preview": ""
     },
     {
-      "title": "PMIT Special Examination Routine Summer 2026",
+      "title": "PMIT Coordination Committee",
       "url": "https://pmit.iitju.edu.bd/fq1ZccCX1hJ5xR27z8LQqadA3ozNcOjMmBWck14l.pdf",
       "is_pdf": true,
-      "categories": [
-        "exam"
-      ],
+      "categories": [],
       "pdf_text_preview": ""
     },
     {
@@ -81,12 +77,10 @@
       "pdf_text_preview": ""
     },
     {
-      "title": "PMIT Special Examination Routine Summer 2026",
+      "title": "PMIT Coordination Committee",
       "url": "https://pmit.iitju.edu.bd/tKvHgnT62Wdw0G60WTubs6mh2ogVleKnao4z8zJe.pdf",
       "is_pdf": true,
-      "categories": [
-        "exam"
-      ],
+      "categories": [],
       "pdf_text_preview": ""
     }
   ]
