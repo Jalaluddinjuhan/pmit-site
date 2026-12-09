@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T03:04:56.733504+00:00",
+  "updated_at": "2026-12-09T19:44:28.573139+00:00",
   "count": 10,
   "notices": [
     {
@@ -12,8 +12,15 @@
       "pdf_text_preview": ""
     },
     {
-      "title": "PMIT Coordination Committee",
+      "title": "PMIT Project Presentation Notice Fall 2026",
       "url": "https://pmit.iitju.edu.bd/9LfluF9PIz6CkNGM4nNeVVDFD1yjw4ahGyiDSA4M.pdf",
+      "is_pdf": true,
+      "categories": [],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT Project Presentation Notice Fall 2026",
+      "url": "https://pmit.iitju.edu.bd/AHb65DM9m33zw0xWFZhT1TVOI9GlWMpnOtC3rnG0.pdf",
       "is_pdf": true,
       "categories": [],
       "pdf_text_preview": ""
@@ -67,17 +74,7 @@
       "pdf_text_preview": ""
     },
     {
-      "title": "PMIT Class Routine Fall 2026 (Friday Batch)",
-      "url": "https://pmit.iitju.edu.bd/gx8tqy1lJVhVNuywSqVkyZeZByfgXNo1OK72nzau.pdf",
-      "is_pdf": true,
-      "categories": [
-        "exam",
-        "class"
-      ],
-      "pdf_text_preview": ""
-    },
-    {
-      "title": "PMIT Coordination Committee",
+      "title": "PMIT Project Presentation Notice Fall 2026",
       "url": "https://pmit.iitju.edu.bd/tKvHgnT62Wdw0G60WTubs6mh2ogVleKnao4z8zJe.pdf",
       "is_pdf": true,
       "categories": [],
