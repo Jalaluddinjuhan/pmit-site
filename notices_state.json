@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-13T10:53:49.880806+00:00",
-  "count": 10,
+  "updated_at": "2026-12-14T02:57:42.677897+00:00",
+  "count": 15,
   "notices": [
     {
       "title": "PMIT Makeup Exam Notice Summer 2026",
@@ -8,6 +8,26 @@
       "is_pdf": true,
       "categories": [
         "exam"
+      ],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT Class Routine Fall 2026 (Saturday Batch)",
+      "url": "https://pmit.iitju.edu.bd/1Zl68JuOr8mH5clbzzjq2exBGyvpJw6tSvlajT6a.pdf",
+      "is_pdf": true,
+      "categories": [
+        "exam",
+        "class"
+      ],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT PGDIT BUS Schedule FALL 2026 (Friday) Revised",
+      "url": "https://pmit.iitju.edu.bd/3l1u4x2bsJZgJkTmf9vR7yCPDnmdeO9ss9nA2B6r.pdf",
+      "is_pdf": true,
+      "categories": [
+        "bus",
+        "class"
       ],
       "pdf_text_preview": ""
     },
@@ -58,6 +78,16 @@
       "pdf_text_preview": ""
     },
     {
+      "title": "PMIT BUS Schedule FALL 2026 (Saturday) Revised",
+      "url": "https://pmit.iitju.edu.bd/QzsCrrug6BoVaYhx1LpsIajYXeVWapg9vptvfWLf.pdf",
+      "is_pdf": true,
+      "categories": [
+        "bus",
+        "class"
+      ],
+      "pdf_text_preview": ""
+    },
+    {
       "title": "PMIT Special Examination Routine Summer 2026",
       "url": "https://pmit.iitju.edu.bd/WDxpu9FjFCYsAv9a07GFuJ9bYPuDZ8p0byKIZwyE.pdf",
       "is_pdf": true,
@@ -67,10 +97,27 @@
       "pdf_text_preview": ""
     },
     {
+      "title": "Semester Plan Fall 2026",
+      "url": "https://pmit.iitju.edu.bd/cvu8HDeC6rQTfdH0bFxXVHQ2Z6VFgP0J9gonyqxJ.pdf",
+      "is_pdf": true,
+      "categories": [],
+      "pdf_text_preview": ""
+    },
+    {
       "title": "PMIT Coordination Committee",
       "url": "https://pmit.iitju.edu.bd/fq1ZccCX1hJ5xR27z8LQqadA3ozNcOjMmBWck14l.pdf",
       "is_pdf": true,
       "categories": [],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT Class Routine Fall 2026 (Friday Batch)",
+      "url": "https://pmit.iitju.edu.bd/gx8tqy1lJVhVNuywSqVkyZeZByfgXNo1OK72nzau.pdf",
+      "is_pdf": true,
+      "categories": [
+        "exam",
+        "class"
+      ],
       "pdf_text_preview": ""
     },
     {
