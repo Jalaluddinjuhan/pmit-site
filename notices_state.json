@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-18T03:17:53.152531+00:00",
+  "updated_at": "2026-12-18T11:47:40.183809+00:00",
   "count": 15,
   "notices": [
+    {
+      "title": "PMIT Project Supervisor Assign Student List (Summer 2026)",
+      "url": "https://pmit.iitju.edu.bd/0CfASUanj6pFxbSjZJOJgQ3LFLRIFA0v7Bh46tDX.pdf",
+      "is_pdf": true,
+      "categories": [],
+      "pdf_text_preview": ""
+    },
     {
       "title": "PMIT Makeup Exam Notice Summer 2026",
       "url": "https://pmit.iitju.edu.bd/0FHCocrYq8HUl0aWNwlDT6bCyxjF7eraudJfb5Dr.pdf",
@@ -32,14 +39,21 @@
       "pdf_text_preview": ""
     },
     {
-      "title": "PMIT Project Presentation Student List Fall 2026",
+      "title": "PMIT Project Supervisor Assign Student List (Summer 2026)",
+      "url": "https://pmit.iitju.edu.bd/4rnJ0VkUjdzj6g2xpt1u7IupE2eCWGiPPH4NOfDN.pdf",
+      "is_pdf": true,
+      "categories": [],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT Project Presentation Student List Fall 2026 (Revised)",
       "url": "https://pmit.iitju.edu.bd/9LfluF9PIz6CkNGM4nNeVVDFD1yjw4ahGyiDSA4M.pdf",
       "is_pdf": true,
       "categories": [],
       "pdf_text_preview": ""
     },
     {
-      "title": "PMIT Project Presentation Student List Fall 2026",
+      "title": "PMIT Project Supervisor Assign Student List (Summer 2026)",
       "url": "https://pmit.iitju.edu.bd/AHb65DM9m33zw0xWFZhT1TVOI9GlWMpnOtC3rnG0.pdf",
       "is_pdf": true,
       "categories": [],
@@ -73,23 +87,6 @@
     {
       "title": "PMIT Project Presentation Notice Fall 2026",
       "url": "https://pmit.iitju.edu.bd/QNXgbPiZxENzPRM0uc0Xt6b28YWEPoCr2sqMB9X7.pdf",
-      "is_pdf": true,
-      "categories": [],
-      "pdf_text_preview": ""
-    },
-    {
-      "title": "PMIT BUS Schedule FALL 2026 (Saturday) Revised",
-      "url": "https://pmit.iitju.edu.bd/QzsCrrug6BoVaYhx1LpsIajYXeVWapg9vptvfWLf.pdf",
-      "is_pdf": true,
-      "categories": [
-        "bus",
-        "class"
-      ],
-      "pdf_text_preview": ""
-    },
-    {
-      "title": "PMIT Project Presentation Student List Fall 2026",
-      "url": "https://pmit.iitju.edu.bd/S3Z10AJ7pc9kOJ942ybJWOvLEw6RAzYcw4bYHQtP.pdf",
       "is_pdf": true,
       "categories": [],
       "pdf_text_preview": ""
