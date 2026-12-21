@@ -1,12 +1,14 @@
 {
-  "updated_at": "2026-12-21T03:14:06.750157+00:00",
+  "updated_at": "2026-12-21T13:51:56.043353+00:00",
   "count": 15,
   "notices": [
     {
-      "title": "PMIT Project Supervisor Assign Student List (Summer 2026)",
+      "title": "PMIT Online Class Notice 25-26 December 2026 (Friday and Saturday)",
       "url": "https://pmit.iitju.edu.bd/0CfASUanj6pFxbSjZJOJgQ3LFLRIFA0v7Bh46tDX.pdf",
       "is_pdf": true,
-      "categories": [],
+      "categories": [
+        "class"
+      ],
       "pdf_text_preview": ""
     },
     {
@@ -29,20 +31,21 @@
       "pdf_text_preview": ""
     },
     {
-      "title": "PMIT PGDIT BUS Schedule FALL 2026 (Friday) Revised",
-      "url": "https://pmit.iitju.edu.bd/3l1u4x2bsJZgJkTmf9vR7yCPDnmdeO9ss9nA2B6r.pdf",
+      "title": "PMIT Online Class Notice 25-26 December 2026 (Friday and Saturday)",
+      "url": "https://pmit.iitju.edu.bd/4rnJ0VkUjdzj6g2xpt1u7IupE2eCWGiPPH4NOfDN.pdf",
       "is_pdf": true,
       "categories": [
-        "bus",
         "class"
       ],
       "pdf_text_preview": ""
     },
     {
-      "title": "PMIT Project Supervisor Assign Student List (Summer 2026)",
-      "url": "https://pmit.iitju.edu.bd/4rnJ0VkUjdzj6g2xpt1u7IupE2eCWGiPPH4NOfDN.pdf",
+      "title": "PMIT Online Class Notice 25-26 December 2026 (Friday and Saturday)",
+      "url": "https://pmit.iitju.edu.bd/4yINB0WPli5XGiKeGE1PPMfWhWgbYYNCvRNP2Upo.pdf",
       "is_pdf": true,
-      "categories": [],
+      "categories": [
+        "class"
+      ],
       "pdf_text_preview": ""
     },
     {
