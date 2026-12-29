@@ -1,14 +1,12 @@
 {
-  "updated_at": "2026-12-29T01:23:05.725720+00:00",
+  "updated_at": "2026-12-29T14:15:56.535281+00:00",
   "count": 15,
   "notices": [
     {
-      "title": "PMIT Online Class Notice 25-26 December 2026 (Friday and Saturday)",
+      "title": "PMIT Hall Allotment and Registration No Fall 2026",
       "url": "https://pmit.iitju.edu.bd/0CfASUanj6pFxbSjZJOJgQ3LFLRIFA0v7Bh46tDX.pdf",
       "is_pdf": true,
-      "categories": [
-        "class"
-      ],
+      "categories": [],
       "pdf_text_preview": ""
     },
     {
@@ -17,16 +15,6 @@
       "is_pdf": true,
       "categories": [
         "exam"
-      ],
-      "pdf_text_preview": ""
-    },
-    {
-      "title": "PMIT Class Routine Fall 2026 (Saturday Batch)",
-      "url": "https://pmit.iitju.edu.bd/1Zl68JuOr8mH5clbzzjq2exBGyvpJw6tSvlajT6a.pdf",
-      "is_pdf": true,
-      "categories": [
-        "exam",
-        "class"
       ],
       "pdf_text_preview": ""
     },
@@ -40,12 +28,10 @@
       "pdf_text_preview": ""
     },
     {
-      "title": "PMIT Online Class Notice 25-26 December 2026 (Friday and Saturday)",
+      "title": "PMIT Hall Allotment and Registration No Fall 2026",
       "url": "https://pmit.iitju.edu.bd/4yINB0WPli5XGiKeGE1PPMfWhWgbYYNCvRNP2Upo.pdf",
       "is_pdf": true,
-      "categories": [
-        "class"
-      ],
+      "categories": [],
       "pdf_text_preview": ""
     },
     {
@@ -118,6 +104,13 @@
         "exam",
         "class"
       ],
+      "pdf_text_preview": ""
+    },
+    {
+      "title": "PMIT Hall Allotment and Registration No Fall 2026",
+      "url": "https://pmit.iitju.edu.bd/lVb2LeCPQJMAAICmzo9yJtV2JSWKurUjXW9PDRV7.pdf",
+      "is_pdf": true,
+      "categories": [],
       "pdf_text_preview": ""
     },
     {
