@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T04:26:07.654505+00:00",
+  "updated_at": "2026-12-31T13:42:05.498616+00:00",
   "count": 15,
   "notices": [
     {
@@ -28,10 +28,12 @@
       "pdf_text_preview": ""
     },
     {
-      "title": "PMIT Hall Allotment and Registration No Fall 2026",
+      "title": "PMIT Class Notice (3rd Semester- Section-A-G01)",
       "url": "https://pmit.iitju.edu.bd/4yINB0WPli5XGiKeGE1PPMfWhWgbYYNCvRNP2Upo.pdf",
       "is_pdf": true,
-      "categories": [],
+      "categories": [
+        "class"
+      ],
       "pdf_text_preview": ""
     },
     {
@@ -97,20 +99,21 @@
       "pdf_text_preview": ""
     },
     {
-      "title": "PMIT Class Routine Fall 2026 (Friday Batch)",
-      "url": "https://pmit.iitju.edu.bd/gx8tqy1lJVhVNuywSqVkyZeZByfgXNo1OK72nzau.pdf",
+      "title": "PMIT Class Notice (3rd Semester- Section-A-G01)",
+      "url": "https://pmit.iitju.edu.bd/lVb2LeCPQJMAAICmzo9yJtV2JSWKurUjXW9PDRV7.pdf",
       "is_pdf": true,
       "categories": [
-        "exam",
         "class"
       ],
       "pdf_text_preview": ""
     },
     {
-      "title": "PMIT Hall Allotment and Registration No Fall 2026",
-      "url": "https://pmit.iitju.edu.bd/lVb2LeCPQJMAAICmzo9yJtV2JSWKurUjXW9PDRV7.pdf",
+      "title": "PMIT Class Notice (3rd Semester- Section-A-G01)",
+      "url": "https://pmit.iitju.edu.bd/oEr5sw2rQk1lUwOVkv4OvNiHo1Ny5fBJCZnIUxcH.pdf",
       "is_pdf": true,
-      "categories": [],
+      "categories": [
+        "class"
+      ],
       "pdf_text_preview": ""
     },
     {
